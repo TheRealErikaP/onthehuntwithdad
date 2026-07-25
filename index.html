@@ -2,158 +2,171 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>On The Hunt With Dad — Progress Tracker</title>
+<title>On The Hunt With Dad — Follow the Journey</title>
 <style>
   :root{--forest:#1f4d3a;--forest-2:#2c6a4f;--amber:#e0a530;--amber-2:#c98500;--cream:#faf6ee;--card:#fff;
     --ink:#14211b;--ink-2:#4b5c53;--muted:#8a978f;--line:#e7e1d5;--good:#1baf7a;--bad:#e34948;}
   :root[data-theme="dark"]{--forest:#122a20;--forest-2:#1c4736;--amber:#e0a530;--amber-2:#eda100;--cream:#12100c;
     --card:#1c1a15;--ink:#f4efe4;--ink-2:#c3c2b7;--muted:#8a978f;--line:#2c281f;--good:#199e70;--bad:#e66767;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-  header.hero{background:linear-gradient(150deg,var(--forest),var(--forest-2));color:#f6f2e8;padding:44px 0 40px;position:relative}
-  .hero .kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:700}
-  .hero h1{font-size:40px;line-height:1.05;margin:8px 0 10px;letter-spacing:-.02em}
-  .hero p.lede{font-size:17px;max-width:640px;color:#dfe9e1}
-  .toggle{position:absolute;top:20px;right:20px}
-  .btn{background:rgba(255,255,255,.14);color:#f6f2e8;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:600}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  /* HERO */
+  header.hero{background:linear-gradient(150deg,var(--forest),var(--forest-2));color:#f6f2e8;padding:52px 0 44px;position:relative;text-align:center}
+  .hero .kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);font-weight:700}
+  .hero h1{font-size:46px;line-height:1.03;margin:10px 0 12px;letter-spacing:-.02em}
+  .hero p.lede{font-size:18px;max-width:600px;margin:0 auto;color:#e2ece4}
+  .toggle{position:absolute;top:18px;right:18px}
+  .btn{background:rgba(255,255,255,.14);color:#f6f2e8;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
   .btn:hover{background:rgba(255,255,255,.24)}
-  .updated{font-size:12.5px;color:#bccabf;margin-top:16px}
-  section{padding:32px 0}
-  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-2);font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .follow{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .follow a{background:var(--amber);color:#1a1408;border:none;font-weight:800;padding:11px 22px;border-radius:999px;text-decoration:none;font-size:14px}
+  .follow a.ghost{background:rgba(255,255,255,.12);color:#f6f2e8;border:1px solid rgba(255,255,255,.3)}
+  .follow a:hover{transform:translateY(-1px)}
+  .updated{font-size:12.5px;color:#bccabf;margin-top:20px}
+  section{padding:38px 0}
+  h2{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--forest-2);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:9px}
   :root[data-theme="dark"] h2{color:var(--amber)}
   h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .kpi .lab{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .kpi .val{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-  .kpi .sub{font-size:12px;color:var(--ink-2);margin-top:3px}
-  .kpi.pos .val{color:var(--good)} .kpi.soft .val{color:var(--muted);font-size:19px;padding-top:5px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-  /* haul */
-  .haul-head{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-  .hstat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex:1;min-width:150px}
-  .hstat .l{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
-  .hstat .v{font-size:22px;font-weight:800;margin-top:2px}
-  .haul-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .book{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;border-left:4px solid var(--forest-2)}
-  .book.win{border-left-color:var(--good)} .book.under{border-left-color:var(--bad)}
-  .book .bt{font-size:13.5px;font-weight:700;line-height:1.25}
-  .book .br{display:flex;justify-content:space-between;margin-top:7px;font-size:12.5px;color:var(--ink-2)}
-  .book .price{font-weight:800;color:var(--forest-2);font-size:15px}
-  :root[data-theme="dark"] .book .price{color:var(--amber)}
-  .book .net.g{color:var(--good);font-weight:700} .book .net.b{color:var(--bad);font-weight:700}
-  .flag{font-size:11px;font-weight:700;color:var(--bad);background:rgba(227,73,72,.12);padding:2px 7px;border-radius:6px;margin-left:6px}
+  .sub{color:var(--ink-2);font-size:15px;margin-bottom:20px}
+  /* JOURNEY tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;text-align:center}
+  .tile .n{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--forest-2)}
+  :root[data-theme="dark"] .tile .n{color:var(--amber)}
+  .tile .l{font-size:12.5px;color:var(--ink-2);margin-top:4px;font-weight:600}
+  .tile.accent{background:linear-gradient(135deg,var(--forest),var(--forest-2));border:none}
+  .tile.accent .n,.tile.accent .l{color:#f6f2e8}
+  /* MILESTONES */
+  .miles{display:grid;gap:11px}
+  .mile{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+  .mile .ic{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  .mile.done .ic{background:var(--good);color:#fff}
+  .mile.todo .ic{background:var(--line);color:var(--muted)}
+  .mile .body{flex:1}
+  .mile .body b{font-size:15px}
+  .mile.done .body b{color:var(--ink)}
+  .mile .body .m{font-size:12.5px;color:var(--ink-2)}
+  .mile .prog{width:140px;flex-shrink:0}
+  .meter{background:var(--line);border-radius:6px;height:9px;overflow:hidden}
+  .meter i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--forest-2),var(--amber))}
+  .mile .pct{font-size:11.5px;color:var(--muted);text-align:right;margin-top:3px;font-weight:600}
+  .badge{font-size:10.5px;font-weight:800;color:var(--good);text-transform:uppercase;letter-spacing:.06em}
+  /* FLIP hero */
+  .flip{background:linear-gradient(135deg,#fff,#fdf6e6);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:16px;padding:26px 28px;text-align:center}
+  :root[data-theme="dark"] .flip{background:linear-gradient(135deg,#211f18,#2a2415)}
+  .flip .k{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber-2);font-weight:800}
+  .flip .big{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px}
+  .flip .big .ar{color:var(--amber);margin:0 12px}
+  .flip .cap{color:var(--ink-2);font-size:15px}
+  /* TROPHY */
+  .trophy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .find{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;border-left:4px solid var(--amber)}
+  .find .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .find .t{font-size:15px;font-weight:700}
+  .find .v{font-size:19px;font-weight:800;color:var(--forest-2);white-space:nowrap}
+  :root[data-theme="dark"] .find .v{color:var(--amber)}
+  .find .note{font-size:13px;color:var(--ink-2);margin-top:5px}
   /* bars */
-  .bar{display:grid;grid-template-columns:200px 1fr 60px;align-items:center;gap:12px;font-size:13px;margin-bottom:9px}
+  .bar{display:grid;grid-template-columns:190px 1fr 56px;align-items:center;gap:12px;font-size:13px;margin-bottom:9px}
   .bar .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .track{background:var(--line);border-radius:5px;height:16px;overflow:hidden}
+  .bar .track{background:var(--line);border-radius:5px;height:15px;overflow:hidden}
   .bar .fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--forest-2),var(--amber))}
   .bar .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-2)}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-  th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  td.num{text-align:right;font-variant-numeric:tabular-nums}
-  .scrollbox{max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
-  .scrollbox th{position:sticky;top:0;background:var(--card)}
-  .tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(31,77,58,.1);color:var(--forest-2)}
-  .goals{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .goal .g-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
-  .meter{background:var(--line);border-radius:6px;height:11px;overflow:hidden}
-  .meter i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--forest-2),var(--good))}
-  .note{font-size:12.5px;color:var(--ink-2);background:rgba(224,165,48,.1);border:1px solid rgba(224,165,48,.3);border-radius:10px;padding:11px 14px;margin-top:14px}
-  footer{background:var(--forest);color:#cddacf;text-align:center;padding:24px 0;font-size:13px;margin-top:20px}
-  footer b{color:#f6f2e8}
-  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.haul-grid{grid-template-columns:1fr}.hero h1{font-size:31px}.bar{grid-template-columns:110px 1fr 54px}.goals{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  /* HUMBLE */
+  .humble{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;border-left:4px solid var(--bad)}
+  .hcard .t{font-size:15px;font-weight:700}
+  .hcard .note{font-size:13px;color:var(--ink-2);margin-top:5px}
+  /* FOOTER CTA */
+  footer{background:var(--forest);color:#e2ece4;text-align:center;padding:40px 0;margin-top:24px}
+  footer h3{color:#f6f2e8;font-size:24px;margin-bottom:6px}
+  footer p{color:#bccabf;margin-bottom:18px}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}.trophy,.humble{grid-template-columns:1fr}.hero h1{font-size:34px}.bar{grid-template-columns:120px 1fr 52px}.mile .prog{width:96px}}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
-  <button class="btn toggle" onclick="tg()">◐ Theme</button>
-  <div class="kick">Weekend Treasure Hunting → Resale</div>
+  <button class="btn toggle" onclick="tg()">◐</button>
+  <div class="kick">Weekend Treasure Hunting</div>
   <h1>On The Hunt With Dad</h1>
-  <p class="lede">A dad-and-daughter operation turning thrift-store finds into a real book business. Here's exactly where we stand.</p>
+  <p class="lede">A dad and his daughter, digging through thrift stores for books worth flipping. Follow the journey.</p>
+  <div class="follow">
+    <a id="tt" href="#">Follow on TikTok</a>
+    <a id="ig" class="ghost" href="#">Instagram</a>
+  </div>
   <div class="updated" id="upd"></div>
 </div></header>
 <div class="wrap">
+
   <section>
-    <h2><span class="dot"></span>Where We Stand</h2>
-    <div class="kpis">
-      <div class="kpi"><div class="lab">Books Sourced</div><div class="val" id="kBooks"></div><div class="sub">logged in the system</div></div>
-      <div class="kpi"><div class="lab">Listed on Amazon</div><div class="val">13</div><div class="sub">first shipment, ready to ship</div></div>
-      <div class="kpi"><div class="lab">Shipment List Value</div><div class="val" id="kList"></div><div class="sub">13 books at listed prices</div></div>
-      <div class="kpi pos"><div class="lab">Net After Fees</div><div class="val" id="kNet"></div><div class="sub">incl. $0.99/sale (Individual plan)</div></div>
-      <div class="kpi"><div class="lab">Spent Sourcing</div><div class="val" id="kSpend"></div><div class="sub">on the logged books</div></div>
-      <div class="kpi"><div class="lab">Books Sold</div><div class="val">0</div><div class="sub">listings go live next</div></div>
-      <div class="kpi soft"><div class="lab">Followers</div><div class="val">syncing</div><div class="sub">from Instagram, weekly</div></div>
-      <div class="kpi soft"><div class="lab">Videos Posted</div><div class="val">syncing</div><div class="sub">from Instagram, weekly</div></div>
+    <h2><span class="dot"></span>The Journey So Far</h2>
+    <div class="tiles">
+      <div class="tile"><div class="n" id="tFound"></div><div class="l">Books Found</div></div>
+      <div class="tile"><div class="n" id="tListed"></div><div class="l">Listed on Amazon</div></div>
+      <div class="tile"><div class="n" id="tSold"></div><div class="l">Books Sold</div></div>
+      <div class="tile"><div class="n" id="tTrips"></div><div class="l">Sourcing Trips</div></div>
     </div>
   </section>
 
   <section>
-    <h2><span class="dot"></span>Latest Haul — First Shipment to Amazon</h2>
-    <div class="haul-head">
-      <div class="hstat"><div class="l">Books in the box</div><div class="v">13</div></div>
-      <div class="hstat"><div class="l">Listed for</div><div class="v" id="hList"></div></div>
-      <div class="hstat"><div class="l">Amazon fees</div><div class="v" id="hFees"></div></div>
-      <div class="hstat"><div class="l">Net if all sell</div><div class="v" id="hNet" style="color:var(--good)"></div></div>
+    <h2><span class="dot"></span>The Best Flip Yet</h2>
+    <div class="flip">
+      <div class="k">Paid a dollar · listed for</div>
+      <div class="big">$1.00 <span class="ar">→</span> $48.76</div>
+      <div class="cap">Two Sieges of Rhodes, 1480–1522. A 500-year-old siege nobody else wanted. That's a <b>49x</b> return.</div>
     </div>
-    <div class="haul-grid" id="haul"></div>
-    <div class="note"><b>On the Individual plan</b> Amazon takes an extra <b>$0.99 per sale</b> (until you go back to Professional), already factored into every net figure here. <b>Two to fix:</b> <b>Cars of the Fabulous 50's</b> is listed at $1.00 (market ~$23) and <b>Luxury Trains</b> nets about –$1.12 after fees. Reprice both.</div>
   </section>
 
   <section>
-    <h2><span class="dot"></span>Top Finds by List Price</h2>
+    <h2><span class="dot"></span>Milestones</h2>
+    <div class="sub">Where we've been, and what's next.</div>
+    <div class="miles">
+      <div class="mile done"><div class="ic">✓</div><div class="body"><b>Went on our first hunt</b><div class="m">The beginning of the obsession.</div></div><div class="badge">Done</div></div>
+      <div class="mile done"><div class="ic">✓</div><div class="body"><b>Found 33 books worth flipping</b><div class="m">Sourced across 4 trips.</div></div><div class="badge">Done</div></div>
+      <div class="mile done"><div class="ic">✓</div><div class="body"><b>Sent our first shipment to Amazon</b><div class="m">13 books, boxed and on their way.</div></div><div class="badge">Done</div></div>
+      <div class="mile todo"><div class="ic">○</div><div class="body"><b>First sale</b><div class="m">Any minute now.</div></div><div class="prog"><div class="meter"><i style="width:3%"></i></div><div class="pct">0 / 1</div></div></div>
+      <div class="mile todo"><div class="ic">○</div><div class="body"><b>100 books listed</b><div class="m">Building the shelf.</div></div><div class="prog"><div class="meter"><i style="width:13%"></i></div><div class="pct">13 / 100</div></div></div>
+      <div class="mile todo"><div class="ic">○</div><div class="body"><b>1,000 followers</b><div class="m">Come along for the ride.</div></div><div class="prog"><div class="meter"><i style="width:8%"></i></div><div class="pct">growing</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>The Trophy Case</h2>
+    <div class="sub">The finds worth bragging about.</div>
+    <div class="trophy" id="trophy"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>Top Finds by Value</h2>
     <div class="card"><div id="bars"></div></div>
   </section>
 
   <section>
-    <h2><span class="dot"></span>All Inventory <span style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(<span id="invN"></span> books logged)</span></h2>
-    <div class="scrollbox"><table>
-      <thead><tr><th>#</th><th>Title</th><th>Status</th><th class="num">Cost</th><th class="num">List / Est.</th></tr></thead>
-      <tbody id="inv"></tbody>
-    </table></div>
-  </section>
-
-  <section>
-    <h2><span class="dot"></span>Goal Progress</h2>
-    <div class="goals">
-      <div class="goal card"><div class="g-top"><b>First Sale</b><span>0 / 1</span></div><div class="meter"><i style="width:2%"></i></div></div>
-      <div class="goal card"><div class="g-top"><b>First $1,000 in sales</b><span id="gRev"></span></div><div class="meter"><i id="gRevBar"></i></div></div>
-      <div class="goal card"><div class="g-top"><b>Books listed</b><span>13 live</span></div><div class="meter"><i style="width:40%"></i></div></div>
-      <div class="goal card"><div class="g-top"><b>Followers</b><span>syncing from Instagram</span></div><div class="meter"><i style="width:0%"></i></div></div>
-    </div>
+    <h2><span class="dot"></span>The Ones That Kept Us Humble</h2>
+    <div class="sub">Not every pick is a winner. Here's where we keep it honest.</div>
+    <div class="humble" id="humble"></div>
   </section>
 </div>
-<footer><div class="wrap"><div><b>On The Hunt With Dad</b> · progress updated weekly</div><div class="updated" id="updF" style="color:#9fb3a4"></div></div></footer>
+<footer><div class="wrap">
+  <h3>New finds every week.</h3>
+  <p>Follow along and watch a pile of dollar books become a real business.</p>
+  <div class="follow">
+    <a id="tt2" href="#">Follow on TikTok</a>
+    <a id="ig2" class="ghost" href="#">Instagram</a>
+  </div>
+  <div class="updated" id="updF" style="color:#9fb3a4;margin-top:20px"></div>
+</div></footer>
 <script>
-const D={"haul": [{"sku": "BS-Z17V-QZ4K", "title": "Two Sieges of Rhodes, 1480-1522", "price": 48.76, "fba_fee": 4.09, "total_fees": 13.2, "in_shipment": true, "ind_fee": 14.19, "net": 34.57}, {"sku": "28-T39I-SIF9", "title": "Chilton General Motors Service Manual", "price": 29.84, "fba_fee": 7.71, "total_fees": 13.99, "in_shipment": true, "ind_fee": 14.98, "net": 14.86}, {"sku": "VY-0R9C-WW7W", "title": "Chilton 2006 Daimlerchrysler Diagnostic Service", "price": 27.96, "fba_fee": 7.96, "total_fees": 13.95, "in_shipment": true, "ind_fee": 14.94, "net": 13.02}, {"sku": "5E-5FD6-AF4V", "title": "Fabric of a Nation: American Quilt Stories", "price": 21.59, "fba_fee": 7.38, "total_fees": 12.42, "in_shipment": true, "ind_fee": 13.41, "net": 8.18}, {"sku": "WZ-YTBT-J1B2", "title": "Fabric of a Nation: American Quilt Stories (copy 2)", "price": 21.52, "fba_fee": 7.38, "total_fees": 12.41, "in_shipment": true, "ind_fee": 13.4, "net": 8.12}, {"sku": "HY-55F1-WUB8", "title": "The Best of Louisa May Alcott", "price": 19.63, "fba_fee": 6.48, "total_fees": 11.22, "in_shipment": true, "ind_fee": 12.21, "net": 7.42}, {"sku": "Y4-32JE-03HT", "title": "Great American Railroads; a Photographic History", "price": 16.75, "fba_fee": 6.9, "total_fees": 11.21, "in_shipment": true, "ind_fee": 12.2, "net": 4.55}, {"sku": "A2-YAR4-Q6P4", "title": "Empowered Spaces: Architects & Designers at Home and at Work", "price": 15.67, "fba_fee": 7.46, "total_fees": 11.61, "in_shipment": true, "ind_fee": 12.6, "net": 3.07}, {"sku": "LL-CKYB-0LJJ", "title": "Middle East Conflict: Biographies", "price": 11.24, "fba_fee": 5.76, "total_fees": 9.25, "in_shipment": true, "ind_fee": 10.24, "net": 1.0}, {"sku": "O4-OSB8-HWY2", "title": "The Millionaire Next Door", "price": 10.19, "fba_fee": 3.91, "total_fees": 7.24, "in_shipment": true, "ind_fee": 8.23, "net": 1.96}, {"sku": "Y2-7CW7-4G2R", "title": "Luxury Trains: From the Orient to the Tgv", "price": 9.94, "fba_fee": 6.78, "total_fees": 10.07, "in_shipment": true, "ind_fee": 11.06, "net": -1.12}, {"sku": "MT-TZ0U-X8WJ", "title": "The Ultimate Secret to Getting Absolutely Everything you want", "price": 8.73, "fba_fee": 2.65, "total_fees": 5.76, "in_shipment": true, "ind_fee": 6.75, "net": 1.98}, {"sku": "VF-WC8E-LXBB", "title": "Cars of the Fabulous 50's", "price": 1.0, "fba_fee": 6.78, "total_fees": 8.73, "in_shipment": true, "flag": "PRICE ERROR - market ~$23.23", "ind_fee": 9.72, "net": -8.72}], "list_val": 242.82, "fees": 153.93, "net": 88.89, "n_books": 33, "n_listed": 13, "spend": 26.0, "books": [{"title": "Restraint and Handling of Wild and Domestic Animals", "pp": 1.0, "sp": 54.55, "fee": null, "listed": false, "list_price": null}, {"title": "Two Sieges of Rhodes, 1480-1522", "pp": 1.0, "sp": 48.76, "fee": 13.2, "listed": true, "list_price": 48.76}, {"title": "Note Grouping", "pp": 1.0, "sp": 46.78, "fee": null, "listed": false, "list_price": null}, {"title": "The Number Sense: How the Mind Creates Mathematics", "pp": 1.0, "sp": 32.59, "fee": null, "listed": false, "list_price": null}, {"title": "Chilton General Motors Service Manual", "pp": null, "sp": 29.84, "fee": 13.99, "listed": true, "list_price": 29.84}, {"title": "Chilton 2006 Daimlerchrysler Diagnostic Service (Chilton Chrysler Diagnostic Service Manual)", "pp": null, "sp": 27.96, "fee": 13.95, "listed": true, "list_price": 27.96}, {"title": "Fabric of a Nation: American Quilt Stories", "pp": 1.0, "sp": 21.59, "fee": 12.42, "listed": true, "list_price": 21.52}, {"title": "The Best of Louisa May Alcott: A Charming Illustrated Collection of Little Women, Little Men, and 24 Short Stories", "pp": 1.0, "sp": 19.63, "fee": 11.22, "listed": true, "list_price": 19.63}, {"title": "Eat to Beat Disease: The New Science of How Your Body Can Heal Itself", "pp": 1.0, "sp": 18.02, "fee": null, "listed": false, "list_price": null}, {"title": "The Mysterious Benedict Society and the Prisoner's Dilemma", "pp": 1.0, "sp": 17.68, "fee": null, "listed": false, "list_price": null}, {"title": "Dogs, Dog Food, and Dogma: The Silent Epidemic Killing America's Dogs and the New Science That Could Save Your Best Friend's Life", "pp": 1.0, "sp": 16.99, "fee": null, "listed": false, "list_price": null}, {"title": "Great American Railroads; a Photographic History", "pp": null, "sp": 16.75, "fee": 11.21, "listed": true, "list_price": 16.75}, {"title": "D'aulaire's Book of Greek Myths", "pp": 5.0, "sp": 15.92, "fee": null, "listed": false, "list_price": null}, {"title": "Out of Hiding", "pp": 0.5, "sp": 15.92, "fee": null, "listed": false, "list_price": null}, {"title": "Elly: My True Story of the Holocaust", "pp": 1.0, "sp": 15.72, "fee": null, "listed": false, "list_price": null}, {"title": "Empowered Spaces: Architects & Designers at Home and at Work", "pp": null, "sp": 15.67, "fee": 11.61, "listed": true, "list_price": 15.67}, {"title": "Middle East Conflict: Biographies (Middle East Conflict Reference Library)", "pp": null, "sp": 11.24, "fee": 9.25, "listed": true, "list_price": 11.24}, {"title": "The Good Earth (Oprah's Book Club)", "pp": 1.0, "sp": 10.87, "fee": null, "listed": false, "list_price": null}, {"title": "Chasing Lincoln's Killer", "pp": 1.0, "sp": 10.57, "fee": null, "listed": false, "list_price": null}, {"title": "The Millionaire Next Door: The Surprising Secrets of America's Wealthy", "pp": 0.0, "sp": 10.19, "fee": 7.24, "listed": true, "list_price": 10.19}, {"title": "The Innovators: How a Group of Hackers, Geniuses, and Geeks Created the Digital Revolution", "pp": 1.0, "sp": 10.06, "fee": null, "listed": false, "list_price": null}, {"title": "Luxury Trains: From the Orient to the Tgv", "pp": null, "sp": 9.94, "fee": 10.07, "listed": true, "list_price": 9.94}, {"title": "New Moon", "pp": 1.0, "sp": 8.98, "fee": null, "listed": false, "list_price": null}, {"title": "Turtles All the Way Down", "pp": 1.0, "sp": 8.97, "fee": null, "listed": false, "list_price": null}, {"title": "The Ultimate Secret to Getting Absolutely Everything you want", "pp": 0.0, "sp": 8.73, "fee": 5.76, "listed": true, "list_price": 8.73}, {"title": "The Extraordinary Education of Nicholas Benedict", "pp": 0.5, "sp": 8.38, "fee": null, "listed": false, "list_price": null}, {"title": "The Mysterious Benedict Society", "pp": 1.0, "sp": 7.86, "fee": null, "listed": false, "list_price": null}, {"title": "The Mysterious Benedict Society", "pp": 0.5, "sp": 7.86, "fee": null, "listed": false, "list_price": null}, {"title": "The Mysterious Benedict Society and the Prisoner's Dilemma", "pp": 1.0, "sp": 7.49, "fee": null, "listed": false, "list_price": null}, {"title": "The Mysterious Benedict Society and the Perilous Journey", "pp": 1.0, "sp": 7.1, "fee": null, "listed": false, "list_price": null}, {"title": "The Graveyard Book: A Newbery Award Winner", "pp": 0.5, "sp": 6.33, "fee": null, "listed": false, "list_price": null}, {"title": "Cars of the Fabulous 50's: A Decade of High Style and Good Times", "pp": 1.0, "sp": 1.0, "fee": 8.73, "listed": true, "list_price": 1.0}, {"title": "The Good Earth", "pp": 0.0, "sp": 0.99, "fee": null, "listed": false, "list_price": null}]};
+const D={"found": 33, "listed": 13, "sold": 0, "trips": 4, "best_flip": "49x", "treasure": 550.93, "top": [{"t": "Two Sieges of Rhodes, 1480-1522", "v": 48.76}, {"t": "Chilton General Motors Service Manual", "v": 29.84}, {"t": "Chilton 2006 Daimlerchrysler Diagnostic Service", "v": 27.96}, {"t": "Fabric of a Nation: American Quilt Stories", "v": 21.59}, {"t": "Fabric of a Nation: American Quilt Stories", "v": 21.52}, {"t": "The Best of Louisa May Alcott", "v": 19.63}, {"t": "Great American Railroads; a Photographic History", "v": 16.75}, {"t": "Empowered Spaces: Architects & Designers at Home and at Work", "v": 15.67}], "trophy": [{"t": "Two Sieges of Rhodes, 1480\u20131522", "v": 48.76, "note": "A 500-year-old siege. Paid a dollar. Best find yet."}, {"t": "Chilton GM Service Manual", "v": 29.84, "note": "Old car manuals sell. Who knew."}, {"t": "Chilton Daimlerchrysler Manual", "v": 27.96, "note": "Another one Dad grabbed. He was right."}, {"t": "Fabric of a Nation: Quilt Stories", "v": 21.59, "note": "Found two copies. Both worth it."}, {"t": "The Best of Louisa May Alcott", "v": 19.63, "note": "A dollar bin classic that pays."}, {"t": "Great American Railroads", "v": 16.75, "note": "Big photo book, small price."}], "humble": [{"t": "Cars of the Fabulous 50's", "note": "Listed it at a dollar by mistake. Rookie move. Fixing it."}, {"t": "Luxury Trains: Orient to the TGV", "note": "Costs more in fees than it makes. It happens."}], "tiktok": "https://www.tiktok.com/@onthehuntwithdad", "ig": "https://www.instagram.com/onthehuntwithdad"};
+tFound.textContent=D.found; tListed.textContent=D.listed; tSold.textContent=D.sold; tTrips.textContent=D.trips;
+tt.href=D.tiktok; tt2.href=D.tiktok; ig.href=D.ig; ig2.href=D.ig;
 const money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-kBooks.textContent=D.n_books; kList.textContent=money(D.list_val); kNet.textContent=money(D.net); kSpend.textContent=money(D.spend);
-hList.textContent=money(D.list_val); hFees.textContent=money(D.fees); hNet.textContent=money(D.net);
-// haul cards
-haul.innerHTML=D.haul.map(b=>{
-  const cls=b.net<0?'under':(b.net>=8?'win':'');
-  const flag=b.price<=1?'<span class="flag">$1 price slip</span>':(b.net<0?'<span class="flag">underwater</span>':'');
-  const ncls=b.net<0?'b':'g';
-  return '<div class="book '+cls+'"><div class="bt">'+b.title+flag+'</div>'
-    +'<div class="br"><span class="price">'+money(b.price)+'</span>'
-    +'<span>fees '+money(b.ind_fee)+' · <span class="net '+ncls+'">net '+money(b.net)+'</span></span></div></div>';
-}).join('');
-// bars top 10 by price
-const t=D.haul.slice().sort((a,b)=>b.price-a.price).slice(0,10); const mx=t[0].price;
-bars.innerHTML=t.map(b=>'<div class="bar"><span class="name" title="'+b.title.replace(/"/g,'&quot;')+'">'+b.title+'</span>'
-  +'<span class="track"><span class="fill" style="width:'+Math.max(4,b.price/mx*100)+'%"></span></span>'
-  +'<span class="amt">'+money(b.price)+'</span></div>').join('');
-// inventory
-invN.textContent=D.n_books;
-inv.innerHTML=D.books.map((b,i)=>{
-  const val=b.list_price||b.sp; const status=b.listed?'<span class="tag">Listed</span>':'Sourced';
-  return '<tr><td>'+(i+1)+'</td><td>'+b.title+'</td><td>'+status+'</td>'
-    +'<td class="num">'+(b.pp!=null?money(b.pp):'—')+'</td><td class="num">'+(val!=null?money(val):'—')+'</td></tr>';
-}).join('');
-// goal revenue toward 1000 (potential net)
-const pct=Math.min(100,D.net/1000*100); gRev.textContent=money(D.net)+' / $1,000'; gRevBar.style.width=pct+'%';
-const d=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-upd.textContent='Last updated '+d; updF.textContent='Snapshot: '+d;
+trophy.innerHTML=D.trophy.map(f=>'<div class="find"><div class="r"><span class="t">'+f.t+'</span><span class="v">'+money(f.v)+'</span></div><div class="note">'+f.note+'</div></div>').join('');
+humble.innerHTML=D.humble.map(f=>'<div class="hcard"><div class="t">'+f.t+'</div><div class="note">'+f.note+'</div></div>').join('');
+const mx=D.top[0].v;
+bars.innerHTML=D.top.map(b=>'<div class="bar"><span class="name" title="'+b.t.replace(/"/g,'&quot;')+'">'+b.t+'</span><span class="track"><span class="fill" style="width:'+Math.max(5,b.v/mx*100)+'%"></span></span><span class="amt">'+money(b.v)+'</span></div>').join('');
+const dt=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+upd.textContent='Updated '+dt; updF.textContent='On The Hunt With Dad · updated '+dt;
 function tg(){const r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');}
 </script></body></html>
